@@ -1,0 +1,9 @@
+project: savantenvs/toybox
+target: patch
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/patch/testsuite
+cmds:
+  - cmd: /mayhem/toybox-afl patch --dry-run -d /mayhem/mayhem/patch/tree -i @@  # mayhem-lint: ok-image-path (read-only operand)
+    afl: true
+    timeout: 10

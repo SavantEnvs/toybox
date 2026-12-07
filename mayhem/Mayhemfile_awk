@@ -1,0 +1,9 @@
+project: savantenvs/toybox
+target: awk
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/awk/testsuite
+cmds:
+  - cmd: /mayhem/toybox-afl awk -f @@ /mayhem/mayhem/awk/data.txt  # mayhem-lint: ok-image-path (read-only operand)
+    afl: true
+    timeout: 10

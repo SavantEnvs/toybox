@@ -1,0 +1,13 @@
+--- a.txt
++++ a.txt
+@@ -1,7 +1,8 @@
+ one
+-two
++2
+ three
+ four
+-five
++five five
+ six
+ seven
++eight
