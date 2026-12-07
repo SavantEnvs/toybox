@@ -1,0 +1,9 @@
+project: savantenvs/toybox
+target: readelf
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/readelf/testsuite
+cmds:
+  - cmd: /mayhem/toybox-afl readelf -a @@
+    afl: true
+    timeout: 10

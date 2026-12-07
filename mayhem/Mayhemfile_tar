@@ -1,0 +1,9 @@
+project: savantenvs/toybox
+target: tar
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/tar/testsuite
+cmds:
+  - cmd: /mayhem/toybox-afl tar -tvf @@
+    afl: true
+    timeout: 10

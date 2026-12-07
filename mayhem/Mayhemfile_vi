@@ -1,0 +1,9 @@
+project: savantenvs/toybox
+target: vi
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/vi/testsuite
+cmds:
+  - cmd: /mayhem/toybox-launch vi -s @@ /mayhem/mayhem/vi/data.txt  # mayhem-lint: ok-image-path (read-only operand)
+    afl: true
+    timeout: 10

@@ -1,0 +1,9 @@
+project: savantenvs/toybox
+target: diff
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/diff/testsuite
+cmds:
+  - cmd: /mayhem/toybox-afl diff -u /mayhem/mayhem/diff/ref.txt @@  # mayhem-lint: ok-image-path (read-only operand)
+    afl: true
+    timeout: 10

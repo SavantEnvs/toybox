@@ -1,0 +1,9 @@
+scale=5
+4*a(1)
+sqrt(2)
+define f(x){ if (x<2) return x; return f(x-1)+f(x-2) }
+f(10)
+obase=16
+255
+ibase=2
+1010

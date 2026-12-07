@@ -1,0 +1,9 @@
+project: savantenvs/toybox
+target: xzcat
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/xzcat/testsuite
+cmds:
+  - cmd: /mayhem/toybox-afl xzcat @@
+    afl: true
+    timeout: 10

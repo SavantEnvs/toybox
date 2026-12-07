@@ -1,0 +1,5 @@
+#!/bin/sh
+# afl-clang-fast appends its runtime object after the caller's arguments. toybox's scripts/make.sh probes
+# optional libraries with `$CC ... -xc - -l<lib>`, so that object would be read as C and every probe would
+# fail (no -lcrypt/-lutil/-lm in the link). A trailing -xnone restores type-by-extension for it.
+exec afl-clang-fast "$@" -xnone
